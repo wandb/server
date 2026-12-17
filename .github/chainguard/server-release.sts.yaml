@@ -1,7 +1,6 @@
 # Require the protected public-release environment in the calling repository.
 ---
 issuer: https://token.actions.githubusercontent.com
-app: wandb-octosts
 
 subject_pattern: '^repo:wandb(/core|@26401354/core@86654767):environment:server-release-public$'
 
