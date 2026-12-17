@@ -1,0 +1,18 @@
+# Require the protected public-release environment in the calling repository.
+---
+issuer: https://token.actions.githubusercontent.com
+
+subject_pattern: '^repo:wandb(/core|@26401354/core@86654767):environment:server-release-public$'
+
+claims:
+    repository_id: '86654767' # wandb/core
+    repository_owner_id: '26401354' # wandb
+
+claim_pattern:
+    ref: '^refs/heads/.+$'
+    workflow_ref: '^wandb/core/\.github/workflows/server-release\.yaml@refs/heads/.+$'
+    event_name: '^workflow_dispatch$'
+
+permissions:
+    # Push the package.json version update.
+    contents: write
