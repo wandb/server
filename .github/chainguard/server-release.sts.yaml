@@ -7,6 +7,8 @@ subject_pattern: '^repo:wandb(/core|@26401354/core@86654767):environment:server-
 claims:
     repository_id: '86654767' # wandb/core
     repository_owner_id: '26401354' # wandb
+    # Only the protected publisher may exchange tokens; the build ref is data.
+    job_workflow_ref: wandb/core/.github/workflows/server-release-public-publish.yaml@refs/heads/main
 
 claim_pattern:
     ref: '^refs/heads/.+$'
